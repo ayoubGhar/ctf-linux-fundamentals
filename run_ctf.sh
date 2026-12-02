@@ -1,10 +1,11 @@
 #!/bin/bash
 # Usage: ./run_ctf.sh [NUMBER_OF_STUDENTS] [FIRST_PORT]
-# Example: ./run_ctf.sh 3 2201  -> ports 2201..2203, one isolated container per student
-# Sized comfortably for a small class. Override if needed:
-#   MEMORY=256m MEMORY_SWAP=384m CPUS=0.5 ./run_ctf.sh 20 2201
+# Example: ./run_ctf.sh 2 2201  -> ports 2201..2202, one isolated container per student
+# Default: 2 students, 2 GB RAM each (fits comfortably on a 12 GB host).
+# Override if needed:
+#   MEMORY=1g MEMORY_SWAP=2g CPUS=0.5 ./run_ctf.sh 2 2201
 set -e
-N="${1:-1}"
+N="${1:-2}"
 START="${2:-2201}"
 IMAGE="ctf-linux"
 HOST_IP="$(hostname -I | awk '{print $1}')"
@@ -21,7 +22,7 @@ for i in $(seq 1 "$N"); do
   docker run -d --name "ctf_$i" --hostname "ctf-$i" --init \
     -p "$PORT:22" \
     -e CTF_PASS="$PASS" \
-    --memory "${MEMORY:-512m}" --memory-swap "${MEMORY_SWAP:-1g}" \
+    --memory "${MEMORY:-2g}" --memory-swap "${MEMORY_SWAP:-2g}" \
     --cpus "${CPUS:-1.0}" --pids-limit "${PIDS:-200}" \
     --restart unless-stopped \
     "$IMAGE" >/dev/null

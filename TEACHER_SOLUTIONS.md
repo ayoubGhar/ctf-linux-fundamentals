@@ -2,16 +2,30 @@
 
 ## 1. Deployment
 
+### Recommended: students run it locally (no access to your machine)
+
+On your machine, export a portable image:
+
+```bash
+./make_image_bundle.sh           # produces ctf-linux-image.tar.gz
+```
+
+Give each student `run_local.sh`, `ctf-linux-image.tar.gz` and `STUDENT_GUIDE.md`.
+The student runs `./run_local.sh` and connects to `ssh ctf@127.0.0.1 -p 2222`.
+Nothing is exposed on your machine or the network.
+
+### Alternative: instructor-hosted containers (classroom LAN)
+
 ```bash
 cd ctf-docker
-sudo ./run_ctf.sh 20 2201        # 20 students, ports 2201..2220
+sudo ./run_ctf.sh 2 2201        # 2 students, ports 2201..2202, 2 GB RAM each
 cat credentials.txt              # one SSH line + password per student
 ```
 
 If you already ran the previous version, remove the old containers first:
 `docker rm -f $(docker ps -aq --filter name=ctf_)` then run `run_ctf.sh` again.
 
-Reset one student: `docker restart ctf_3` (all flags and files are rebuilt).
+Reset one student: `docker restart ctf_1` (all flags and files are rebuilt).
 Remove everything after class: `docker rm -f $(docker ps -aq --filter name=ctf_)`.
 
 ## 2. Flags and solutions

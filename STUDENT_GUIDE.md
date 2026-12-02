@@ -9,6 +9,35 @@ You are a junior SOC analyst at **Atlas Corp**. A Linux server was breached last
 
 ## How to connect
 
+### Option A – run it on your own machine (recommended)
+
+You need Docker installed and running (Docker Desktop on Windows/macOS, Docker Engine on Linux).
+
+1. In the challenge folder, start your private copy:
+
+   ```bash
+   ./run_local.sh
+   ```
+
+2. Connect (the container is reachable from your machine only):
+
+   ```bash
+   ssh ctf@127.0.0.1 -p 2222
+   ```
+
+   Password: `student` (unless your instructor told you otherwise).
+
+3. Start the missions:
+
+   ```
+   cd ~/CTF_Linux
+   cat README.txt
+   ```
+
+If you stop the container, the next start rebuilds the challenges and your progress is lost. Use `docker pause ctf_local` / `docker unpause ctf_local` to take a break without losing progress, or `docker rm -f ctf_local && ./run_local.sh` to start over.
+
+### Option B – connect to the instructor's machine
+
 Your instructor gives you a line like:
 
 ```
