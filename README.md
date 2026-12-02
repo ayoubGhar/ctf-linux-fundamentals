@@ -1,4 +1,4 @@
-# CTF Linux Fundamentals — Operation NightWatch
+# CTF Linux Fundamentals : Operation NightWatch
 
 A portable Debian Docker CTF for teaching Linux basics. Students SSH into an isolated container and solve 17 challenges covering navigation, files, grep, permissions, sudo, processes and networking.
 
